@@ -1,0 +1,116 @@
+# VOCO-330 host simulator verification suite
+wait 900
+expect slot 0
+expect page 0
+expect frozen 0
+
+# 1. Play 6-voice chord on P00 (VP-330 VOCO) with built-in standalone vowel modulator
+wav voco_chord.wav
+midi 90 30 68
+midi 90 37 64
+midi 90 3C 6C
+midi 90 3F 70
+midi 90 43 6A
+midi 90 46 68
+wait 260
+expect voices 6
+shot screen-home.png
+wait 320
+# Test one-tap Spectrum Freeze (ARP button)
+tap ARP
+wait 80
+expect frozen 1
+shot screen-freeze.png
+tap ARP
+wait 60
+expect frozen 0
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 3F 00
+midi 80 43 00
+midi 80 46 00
+wait 350
+wavstop
+expect peak_db_min -28
+
+# 2. P12 (VP HUMAN VX): Classic Roland VP-330 Human Voice Choir + Ensemble II
+midi C0 0C 00
+wait 50
+expect slot 12
+expect choir 96
+wav vp_choir.wav
+midi 90 30 6A
+midi 90 37 68
+midi 90 3C 6C
+midi 90 40 6A
+wait 520
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+wait 420
+wavstop
+expect peak_db_min -26
+
+# 3. P07 (BEAT VOCO): Synthesized Breakbeat 16-Band Vocoder
+midi C0 07 00
+wait 50
+expect slot 7
+wav beat_voco.wav
+midi 90 30 70
+midi 90 37 6C
+midi 90 3C 72
+wait 520
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+wait 300
+wavstop
+expect peak_db_min -28
+
+# 4. Inspect VOCO 1/2 screen, shift formants, save to User U01 (slot 33) & verify reboot
+midi C0 00 00
+wait 50
+tap EDIT
+wait 60
+expect page 1
+turn K4 4
+wait 60
+expect shift 4
+expect dirty 1
+shot screen-voco.png
+
+tap SAVE
+wait 50
+expect savemode 1
+turn PRESET 1
+turn K1 2
+wait 50
+shot screen-save.png
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect slot 33
+reboot
+wait 900
+expect slot 33
+expect shift 4
+
+# 5. SEQ bank switch -> Factory P01 (DAFT ROBOT) untouched!
+tap SEQ
+wait 60
+expect slot 1
+
+# 6. Built-in demo playback
+tap PLAY
+wait 60
+expect demo 1
+wav demo.wav
+wait 800
+wavstop
+expect peak_db_min -28
+tap PLAY
+wait 40
+expect demo 0

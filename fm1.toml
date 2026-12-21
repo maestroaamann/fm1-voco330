@@ -1,0 +1,19 @@
+name = "VOCO330"
+id_prefix = "FM-1_68"
+author = "Antigravity"
+licence = "MPL-2.0"
+tagline = "Real-time 16-band USB Audio-In Vocoder + 1979 Roland VP-330 Human Voice Choir & String Machine"
+description = "16-band real-time analog-style Vocoder using FM-1 USB Audio In (plus built-in standalone speech/beat modulator), paired with classic Roland VP-330 Human Voice Choir, Strings, BBD Ensemble Chorus, Delay, Reverb, Formant Shift, Spectrum Freeze, 32 factory presets, and 64 user slots."
+tags = ["synth", "chords", "ambient", "experimental"]
+install = "https://github.com/maestroaamann/fm1-voco330/releases/latest"
+repo = "https://github.com/maestroaamann/fm1-voco330"
+screenshot = "docs/img/screen-home.png"
+
+sources = ["dsp/voco_dsp.c"]
+include = ["dsp"]
+o2 = ["dsp/voco_dsp.c"]
+
+ble = true
+ble_stack = "own"
+ble_pairing = true
+companion = true

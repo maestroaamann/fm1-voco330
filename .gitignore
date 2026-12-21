@@ -1,0 +1,7 @@
+build/
+web/words/
+*.o
+*.d
+*.elf
+*.bin
+*.wav
