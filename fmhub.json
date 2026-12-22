@@ -1,0 +1,10 @@
+{
+  "displayname": "VOCO-330",
+  "what": "Sixteen-band USB audio-in vocoder and Roland VP-330 inspired human voice and string ensemble synthesizer with formant shifting, live spectrum display, BBD ensemble chorus, reverb, 32 factory presets, and 64 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-home.png",
+  "color": "#E85D4A"
+}
